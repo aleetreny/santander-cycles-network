@@ -223,6 +223,7 @@ export class Instrument {
     if (!this.pulse) return;
     this.pulse.playing = force ?? !this.pulse.playing;
     this.syncClock();
+    this.request();
   }
   syncClock() {
     if (!this.pulse) return;
@@ -233,13 +234,20 @@ export class Instrument {
     const slider = this.clockEl.querySelector('input');
     if (document.activeElement !== slider) slider.value = t.toFixed(2);
     const play = this.clockEl.querySelector('[data-act=play]');
-    play.setAttribute('aria-label', this.pulse.playing ? 'Pause the day' : 'Play the day');
-    play.innerHTML = this.pulse.playing
-      ? '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>'
-      : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
-    this.clockEl.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === this.pulse.kind)));
-    this.clockEl.querySelector('.daykind').textContent = this.pulse.kind === 'work'
-      ? `typical working day, mean of ${this.data.pulse.work.days}` : `typical weekend or holiday, mean of ${this.data.pulse.free.days}`;
+    const playingState = String(this.pulse.playing);
+    if (play.dataset.playing !== playingState) {
+      play.dataset.playing = playingState;
+      play.setAttribute('aria-label', this.pulse.playing ? 'Pause the day' : 'Play the day');
+      play.innerHTML = this.pulse.playing
+        ? '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>'
+        : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+    }
+    if (this.clockEl.dataset.kind !== this.pulse.kind) {
+      this.clockEl.dataset.kind = this.pulse.kind;
+      this.clockEl.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === this.pulse.kind)));
+      this.clockEl.querySelector('.daykind').textContent = this.pulse.kind === 'work'
+        ? `typical working day, mean of ${this.data.pulse.work.days}` : `typical weekend or holiday, mean of ${this.data.pulse.free.days}`;
+    }
   }
 
   pulseFrame() {

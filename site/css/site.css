@@ -204,7 +204,7 @@ figure.chart figcaption b { color: var(--ink-2); font-weight: 600; }
 .hud .tools { position: absolute; right: 16px; top: 14px; display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
 .hud .tools button, .clock [data-act=play] { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--night-rule); background: rgba(13, 22, 38, 0.82); color: var(--night-ink); font: 600 1.05rem/1 var(--sans); cursor: pointer; display: grid; place-items: center; }
 .hud .tools button:hover, .clock [data-act=play]:hover { background: var(--night-2); }
-.hud .tools svg, .clock svg { width: 16px; height: 16px; }
+.hud .tools svg, .clock svg { width: 16px; height: 16px; pointer-events: none; }
 .hud .hint { position: absolute; right: 16px; bottom: 18px; font-size: 0.78rem; color: var(--night-ink-2); opacity: 0.85; text-align: right; }
 .clock { position: absolute; left: 22px; right: 22px; bottom: 58px; display: none; align-items: center; gap: 12px; pointer-events: auto; }
 .clock.on { display: flex; }
